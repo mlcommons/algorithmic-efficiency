@@ -3,7 +3,7 @@ name: CI
 on: [push, pull_request]
 
 env:
-  PIP_CONSTRAINT: .github/ci-constraints.txt
+  PIP_CONSTRAINT: ${{ github.workspace }}/.github/ci-constraints.txt
 
 jobs:
   fastmri:
