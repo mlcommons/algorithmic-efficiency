@@ -1,0 +1,3 @@
+# Newer tensorflow-metadata protobufs require a newer protobuf runtime than
+# the 4.25.5 version pinned by the project's JAX dependencies.
+tensorflow-metadata==1.16.1
