@@ -142,6 +142,10 @@ class BaseOgbgWorkload(spec.Workload):
     }
 
   @property
+  def step_hint_batch_size(self) -> int:
+    return 512
+
+  @property
   def step_hint(self) -> int:
     """Approx. steps the baseline can do in the allowed runtime budget."""
     return 52_000

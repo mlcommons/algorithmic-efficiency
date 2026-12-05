@@ -172,6 +172,10 @@ class BaseMnistWorkload(spec.Workload):
     return ds
 
   @property
+  def step_hint_batch_size(self) -> int:
+    return 64
+
+  @property
   def step_hint(self) -> int:
     # Note that the target setting algorithms were not actually run on this
     # workload, but for completeness we provide the number of steps for 10

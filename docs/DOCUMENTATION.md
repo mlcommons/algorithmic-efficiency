@@ -369,6 +369,27 @@ def step_hint(self) -> int
     it is often more convenient, e.g. to define the learning rate schedule in
     terms of the number of steps (instead of the runtime).
 
+###### Step hint batch size
+
+```python
+@property
+def step_hint_batch_size(self) -> int
+```
+
+-   The global training batch size associated with `step_hint`, across all
+    devices. Held-out variants inherit the batch size associated with their
+    inherited step hint, not necessarily the batch size used to train that
+    variant. MNIST and CIFAR use their documented hypothetical hint batch sizes.
+-   For the benchmark workloads, these values use the batch sizes in the
+    repository's reference baseline configurations. They assume those batch
+    sizes also apply to the runs used to establish the hints.
+-   Submitters can use this information when choosing a schedule for a
+    different batch size. For example, multiplying `step_hint` by
+    `step_hint_batch_size / submission_batch_size` estimates the number of
+    steps needed to process the same number of examples. It does **not**
+    predict how many steps will fit in the time budget: step time depends on
+    the algorithm, batch size, workload, and hardware.
+
 ###### Data augmentation and preprocessing
 
 ```python

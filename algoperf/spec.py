@@ -212,6 +212,11 @@ class Workload(metaclass=abc.ABCMeta):
     """Approx. steps the baseline can do in the allowed runtime budget."""
 
   @property
+  @abc.abstractmethod
+  def step_hint_batch_size(self) -> int:
+    """Global batch size associated with the workload's step hint."""
+
+  @property
   def param_shapes(self):
     """The shapes of the parameters in the workload model."""
     if self._param_shapes is None:

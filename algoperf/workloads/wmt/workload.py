@@ -96,6 +96,10 @@ class BaseWmtWorkload(spec.Workload):
     return 644
 
   @property
+  def step_hint_batch_size(self) -> int:
+    return 128
+
+  @property
   def step_hint(self) -> int:
     """Approx. steps the baseline can do in the allowed runtime budget."""
     return 120_000
