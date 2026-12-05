@@ -92,6 +92,10 @@ class BaseLmWorkload(spec.Workload):
     return 2_571  # approximately 25 evals
 
   @property
+  def step_hint_batch_size(self) -> int:
+    return 64
+
+  @property
   def step_hint(self) -> int:
     """Approx. steps the baseline can do in the allowed runtime budget."""
     return 72_000

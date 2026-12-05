@@ -4,7 +4,7 @@ on: [push, pull_request]
 
 jobs:
   ruff-linting:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v2
     - name: Set up Python 3.11.10
@@ -20,7 +20,7 @@ jobs:
         ruff check
 
   ruff-formatter:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v2
     - name: Set up Python 3.11.10
@@ -34,4 +34,3 @@ jobs:
     - name: Run ruff formatter
       run: |
         ruff format --check
-

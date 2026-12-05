@@ -126,6 +126,10 @@ class BaseCriteo1TbDlrmSmallWorkload(spec.Workload):
       yield batch
 
   @property
+  def step_hint_batch_size(self) -> int:
+    return 262_144
+
+  @property
   def step_hint(self) -> int:
     """Approx. steps the baseline can do in the allowed runtime budget."""
     return 10_666

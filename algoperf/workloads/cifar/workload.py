@@ -125,6 +125,10 @@ class BaseCifarWorkload(spec.Workload):
     )
 
   @property
+  def step_hint_batch_size(self) -> int:
+    return 1024
+
+  @property
   def step_hint(self) -> int:
     # Note that the target setting algorithms were not actually run on this
     # workload, but for completeness we provide the number of steps for 100

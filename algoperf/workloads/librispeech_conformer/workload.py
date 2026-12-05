@@ -87,6 +87,10 @@ class BaseLibrispeechWorkload(spec.Workload):
     return 1747  # approx 25 evals
 
   @property
+  def step_hint_batch_size(self) -> int:
+    return 256
+
+  @property
   def step_hint(self) -> int:
     """Approx. steps the baseline can do in the allowed runtime budget."""
     return 76_000
