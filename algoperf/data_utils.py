@@ -276,5 +276,9 @@ class PrefetchedWrapper:
       torch.cuda.current_stream().wait_stream(stream)
       inputs = next_inputs
       targets = next_targets
+      if self.device.type == 'cuda':
+        current_stream = torch.cuda.current_stream()
+        inputs.record_stream(current_stream)
+        targets.record_stream(current_stream)
 
     yield inputs, targets
