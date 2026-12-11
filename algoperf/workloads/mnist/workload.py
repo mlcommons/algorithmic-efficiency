@@ -18,7 +18,7 @@ USE_PYTORCH_DDP, _, _, _ = pytorch_setup()
 
 
 def _normalize(image: spec.Tensor, mean: float, stddev: float) -> spec.Tensor:
-  return (tf.cast(image, tf.float32) - mean) / stddev
+  return (tf.cast(image, tf.float32) / 255.0 - mean) / stddev
 
 
 def _build_mnist_dataset(
